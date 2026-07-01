@@ -1,177 +1,228 @@
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import {
+  SafeAreaView,
   ScrollView,
   StatusBar,
+  StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 
-const features = [
+const COLORS = {
+  primary: "#FF6B35",
+  background: "#0A0A0F",
+  card: "#1A1A2E",
+  text: "#FFFFFF",
+  textSecondary: "#6B6B80",
+};
+
+const FEATURE_CARDS = [
   {
-    icon: "🏋️",
+    id: "1",
+    icon: "barbell-outline" as const,
     title: "Workout Plan",
-    desc: "AI generated workout based on your goals",
+    subtitle: "AI-generated workouts",
+    route: "/workout" as const,
     color: "#FF6B35",
   },
   {
-    icon: "🥗",
+    id: "2",
+    icon: "nutrition-outline" as const,
     title: "Diet Plan",
-    desc: "Custom nutrition plan for your body",
+    subtitle: "Custom meal planning",
+    route: "/diet" as const,
     color: "#4CAF50",
   },
   {
-    icon: "📊",
+    id: "3",
+    icon: "trending-up-outline" as const,
     title: "Progress",
-    desc: "Track your fitness journey",
+    subtitle: "Track your journey",
+    route: "/workout" as const,
     color: "#2196F3",
   },
   {
-    icon: "🤖",
+    id: "4",
+    icon: "chatbubble-ellipses-outline" as const,
     title: "AI Coach",
-    desc: "Ask anything about fitness",
+    subtitle: "Ask fitness questions",
+    route: "/coach" as const,
     color: "#9C27B0",
   },
 ];
 
-export default function Index() {
-  return (
-    <ScrollView style={{ flex: 1, backgroundColor: "#0A0A0F" }}>
-      <StatusBar barStyle="light-content" />
+const STATS = [
+  { label: "Workouts", value: "0" },
+  { label: "Streak", value: "0d" },
+  { label: "Goals", value: "1" },
+];
 
-      {/* Header */}
-      <View
-        style={{
-          padding: 24,
-          paddingTop: 60,
-          backgroundColor: "#0A0A0F",
-        }}
+export default function HomeScreen() {
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
       >
-        <Text
-          style={{
-            color: "#FF6B35",
-            fontSize: 13,
-            fontWeight: "600",
-            letterSpacing: 2,
-            textTransform: "uppercase",
-          }}
-        >
-          Welcome Back
-        </Text>
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontSize: 32,
-            fontWeight: "800",
-            marginTop: 6,
-            lineHeight: 38,
-          }}
-        >
-          AI Gym{"\n"}Assistant
-        </Text>
-        <Text style={{ color: "#6B6B80", fontSize: 14, marginTop: 8 }}>
-          Your personal AI-powered fitness coach
-        </Text>
+        {/* Header */}
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.greeting}>Welcome Back 💪</Text>
+            <Text style={styles.appName}>AI Gym Assistant</Text>
+          </View>
+          <TouchableOpacity style={styles.profileBtn}>
+            <Ionicons
+              name="person-circle-outline"
+              size={36}
+              color={COLORS.primary}
+            />
+          </TouchableOpacity>
+        </View>
 
         {/* Stats Row */}
-        <View style={{ flexDirection: "row", gap: 12, marginTop: 24 }}>
-          {[
-            { label: "Workouts", value: "0" },
-            { label: "Streak", value: "0d" },
-            { label: "Goals", value: "0" },
-          ].map((stat, i) => (
-            <View
-              key={i}
-              style={{
-                flex: 1,
-                backgroundColor: "#1A1A2E",
-                borderRadius: 12,
-                padding: 14,
-                alignItems: "center",
-              }}
-            >
-              <Text
-                style={{ color: "#FF6B35", fontSize: 22, fontWeight: "700" }}
-              >
-                {stat.value}
-              </Text>
-              <Text style={{ color: "#6B6B80", fontSize: 11, marginTop: 2 }}>
-                {stat.label}
-              </Text>
+        <View style={styles.statsRow}>
+          {STATS.map((stat, i) => (
+            <View key={i} style={styles.statCard}>
+              <Text style={styles.statValue}>{stat.value}</Text>
+              <Text style={styles.statLabel}>{stat.label}</Text>
             </View>
           ))}
         </View>
-      </View>
 
-      {/* Features */}
-      <View style={{ padding: 24, gap: 12 }}>
-        <Text
-          style={{
-            color: "#FFFFFF",
-            fontSize: 18,
-            fontWeight: "700",
-            marginBottom: 4,
-          }}
-        >
-          What would you like to do?
-        </Text>
+        <Text style={styles.sectionTitle}>Quick Access</Text>
 
-        {features.map((item, i) => (
-          <TouchableOpacity
-            key={i}
-            style={{
-              backgroundColor: "#1A1A2E",
-              borderRadius: 16,
-              padding: 20,
-              flexDirection: "row",
-              alignItems: "center",
-              borderWidth: 1,
-              borderColor: "#2A2A3E",
-              marginBottom: 8,
-            }}
-          >
-            <View
-              style={{
-                width: 52,
-                height: 52,
-                borderRadius: 14,
-                backgroundColor: item.color + "20",
-                alignItems: "center",
-                justifyContent: "center",
-                marginRight: 16,
-              }}
+        {/* Feature Cards */}
+        <View style={styles.cardsGrid}>
+          {FEATURE_CARDS.map((card) => (
+            <TouchableOpacity
+              key={card.id}
+              style={styles.featureCard}
+              onPress={() => router.push(card.route as any)}
+              activeOpacity={0.8}
             >
-              <Text style={{ fontSize: 24 }}>{item.icon}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text
-                style={{ color: "#FFFFFF", fontSize: 16, fontWeight: "600" }}
+              <View
+                style={[
+                  styles.iconCircle,
+                  { backgroundColor: card.color + "22" },
+                ]}
               >
-                {item.title}
-              </Text>
-              <Text style={{ color: "#6B6B80", fontSize: 13, marginTop: 2 }}>
-                {item.desc}
-              </Text>
-            </View>
-            <Text style={{ color: "#FF6B35", fontSize: 20 }}>›</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+                <Ionicons name={card.icon} size={28} color={card.color} />
+              </View>
+              <Text style={styles.cardTitle}>{card.title}</Text>
+              <Text style={styles.cardSubtitle}>{card.subtitle}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
-      {/* CTA */}
-      <View style={{ padding: 24, paddingTop: 0 }}>
+        {/* CTA Button */}
         <TouchableOpacity
-          style={{
-            backgroundColor: "#FF6B35",
-            borderRadius: 16,
-            padding: 18,
-            alignItems: "center",
-          }}
+          style={styles.ctaButton}
+          onPress={() => router.push("/workout" as any)}
+          activeOpacity={0.85}
         >
-          <Text style={{ color: "#FFFFFF", fontSize: 16, fontWeight: "700" }}>
-            Generate My Workout Plan 🚀
-          </Text>
+          <Ionicons
+            name="flash"
+            size={20}
+            color="#fff"
+            style={{ marginRight: 8 }}
+          />
+          <Text style={styles.ctaText}>Generate My Workout Plan</Text>
         </TouchableOpacity>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: COLORS.background },
+  scrollContent: { padding: 20, paddingBottom: 40 },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 24,
+    marginTop: 8,
+  },
+  greeting: { fontSize: 14, color: COLORS.textSecondary, marginBottom: 2 },
+  appName: {
+    fontSize: 24,
+    fontWeight: "800",
+    color: COLORS.text,
+    letterSpacing: 0.5,
+  },
+  profileBtn: { padding: 4 },
+  statsRow: { flexDirection: "row", gap: 12, marginBottom: 28 },
+  statCard: {
+    flex: 1,
+    backgroundColor: COLORS.card,
+    borderRadius: 14,
+    padding: 16,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#2A2A4E",
+  },
+  statValue: { fontSize: 22, fontWeight: "800", color: COLORS.primary },
+  statLabel: {
+    fontSize: 11,
+    color: COLORS.textSecondary,
+    marginTop: 4,
+    fontWeight: "500",
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: COLORS.text,
+    marginBottom: 14,
+  },
+  cardsGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
+    marginBottom: 28,
+  },
+  featureCard: {
+    width: "47%",
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: "#2A2A4E",
+  },
+  iconCircle: {
+    width: 50,
+    height: 50,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 12,
+  },
+  cardTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+    color: COLORS.text,
+    marginBottom: 4,
+  },
+  cardSubtitle: { fontSize: 11, color: COLORS.textSecondary, lineHeight: 15 },
+  ctaButton: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 16,
+    paddingVertical: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  ctaText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "700",
+    letterSpacing: 0.3,
+  },
+});
