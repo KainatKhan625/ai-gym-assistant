@@ -72,13 +72,34 @@ export default function Layout() {
       />
 
       {/* Hide extra routes */}
-      <Tabs.Screen name="screens/WorkoutScreen" options={{ href: null }} />
-      <Tabs.Screen name="screens/DietScreen" options={{ href: null }} />
-      <Tabs.Screen name="screens/ProfileScreen" options={{ href: null }} />
-      <Tabs.Screen name="screens/HomeScreen" options={{ href: null }} />
-      <Tabs.Screen name="screens/CoachScreen" options={{ href: null }} />
-      <Tabs.Screen name="components/DietCard" options={{ href: null }} />
-      <Tabs.Screen name="components/WorkoutCard" options={{ href: null }} />
+      <Tabs.Screen
+        name="screens/WorkoutScreen"
+        options={{ tabBarButton: () => null }}
+      />
+      <Tabs.Screen
+        name="screens/DietScreen"
+        options={{ tabBarButton: () => null }}
+      />
+      <Tabs.Screen
+        name="screens/ProfileScreen"
+        options={{ tabBarButton: () => null }}
+      />
+      <Tabs.Screen
+        name="screens/HomeScreen"
+        options={{ tabBarButton: () => null }}
+      />
+      <Tabs.Screen
+        name="screens/CoachScreen"
+        options={{ tabBarButton: () => null }}
+      />
+      <Tabs.Screen
+        name="components/DietCard"
+        options={{ tabBarButton: () => null }}
+      />
+      <Tabs.Screen
+        name="components/WorkoutCard"
+        options={{ tabBarButton: () => null }}
+      />
     </Tabs>
   );
 }
