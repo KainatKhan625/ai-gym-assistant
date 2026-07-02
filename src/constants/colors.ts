@@ -1,11 +1,8 @@
 export const Colors = {
-  primary: "#FF6B35",
-  secondary: "#1A1A2E",
-  background: "#0F0F1A",
-  card: "#1E1E2E",
+  primary: "#378ADD", // orange tha, blue kar diya
+  background: "#0A0A0F",
+  card: "#111118",
   text: "#FFFFFF",
-  textSecondary: "#A0A0B0",
-  success: "#4CAF50",
-  accent: "#FF8C00",
+  textSecondary: "#6B6B80",
 };
 export const COLORS = Colors;
